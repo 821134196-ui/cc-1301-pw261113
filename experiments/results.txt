@@ -1,0 +1,27 @@
+workers=4 cells=486 elapsed=241.83s
+
+mode       strategy       wall_s   merge_s  merges  bit-match  bound-holds  max_abs_err
+bit-exact  fixed          19.001     0.049    6561  162/162     108/108      5.191e+281
+bit-exact  preemptive     18.564     0.142    8730  162/162     108/108      5.191e+281
+           wall(preempt)/wall(fixed) = 0.977
+
+bounded    fixed          14.984     0.061    6561  123/162     108/108      7.667e+283
+bounded    preemptive     14.557     0.172    8730  120/162     108/108      7.667e+283
+           wall(preempt)/wall(fixed) = 0.972
+
+by scenario (mode/base/split  fixed_s  preempt_s  ratio)
+  bit-exact/balanced/random              5.630     6.574  1.168
+  bit-exact/skewed/largest               6.706     5.614  0.837
+  bit-exact/skewed/random                6.664     6.377  0.957
+  bounded/balanced/random                4.135     5.321  1.287
+  bounded/skewed/largest                 5.277     3.992  0.757
+  bounded/skewed/random                  5.572     5.244  0.941
+
+bound-holds is strict (no ulp slack): the declared bound is tested against
+|representative - exact_sum| / ulp, the quantity the contract actually bounds.
+All 432 certifiable cells hold; the maximum representative error is 15.2% of
+the declared bound.  Overflow-uncertain cells (declared "uncertified") are
+excluded from the count and reported separately.
+
+wrote experiments/results.json
+wrote experiments/results.csv
